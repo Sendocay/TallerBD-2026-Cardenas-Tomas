@@ -26,3 +26,30 @@ CREATE TABLE solicitantes (
 telefono varchar (60),
   correo Varchar (100),
   CHECK (correo LIKE '%@%.%') );
+
+-- inventario
+CREATE TABLE equipos ( 
+id_equipo int auto_increment primary key,
+  codigo_inventario VARCHAR (60) NOT NULL UNIQUE,
+  id_categoria int not null,
+  descripcion Varchar (300) not null,
+  marca varchar (60) not null,
+  modelo varchar (60) not null,
+  condicion enum ('Buena', 'Regular', 'Con falla') not null default 'Buena', 
+estado enum ('Disponible', 'Prestado', 'Mantenimiento', 'Baja') not null default 'Disponible',
+  FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria) );
+
+-- Prestamos
+CREATE TABLE prestamos ( 
+id_prestamos int auto_increment primary key,
+  id_equipo int not null,
+  id_solicitante int not null,
+  id_usuario int not null,
+  fecha_prestamo datetime not null default current_timestamp,
+  fecha_limite datetime not null,
+  fecha_devolucion datetime null,
+  estado_prestamo enum ('Activo', 'Devuelto', 'Vencido') not null default 'Activo',
+  observaciones_entrega varchar (300) null,
+  FOREIGN KEY (id_equipo) REFERENCES equipos (id_equipo),
+  FOREIGN KEY (id_solicitante) REFERENCES solicitantes (id_solicitante),
+  FOREIGN KEY (id_usuario) REFERENCES usuarios_sistema  (id_usuario) );
