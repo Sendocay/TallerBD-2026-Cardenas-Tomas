@@ -17,7 +17,7 @@ id_usuario int auto_increment primary key,
   password varchar (100) not null,
   rol enum ('Administrador', 'Encargado') not null default 'Encargado',
   CHECK (correo LIke '%@%.%') );
-
+-- Pedir prestados los equipos
 CREATE TABLE solicitantes (
   id_solicitante int auto_increment primary key,
   num_institucional VARCHAR (50) Not null unique,
