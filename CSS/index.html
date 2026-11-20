@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Préstamos - Inicio</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Control de Préstamos de Equipo Tecnológico</h1>
+    <nav>
+      <a href="index.html" class="activo">Inicio</a>
+      <a href="equipos.html">Equipos</a>
+      <a href="solicitantes.html">Solicitantes</a>
+      <a href="prestamos.html">Préstamos y Devoluciones</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Resumen General</h2>
+
+    <section class="tarjetas">
+      <div class="tarjeta">
+        <h3>Equipos Registrados</h3>
+        <p>15</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Equipos Disponibles</h3>
+        <p>10</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Préstamos Activos</h3>
+        <p>3</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Préstamos Vencidos</h3>
+        <p>1</p>
+      </div>
+    </section>
+
+    <section class="caja">
+      <h2>Préstamos Activos Recientes</h2>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Código Equipo</th>
+              <th>Descripción</th>
+              <th>Solicitante</th>
+              <th>Fecha Préstamo</th>
+              <th>Fecha Límite</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LAP-001</td>
+              <td>Laptop Dell Latitude</td>
+              <td>Juan Pérez (Sistemas)</td>
+              <td>2026-11-18</td>
+              <td>2026-11-20</td>
+              <td><span class="estado prestado">Activo</span></td>
+            </tr>
+            <tr>
+              <td>PROY-004</td>
+              <td>Proyector Epson X41</td>
+              <td>María López (Electrónica)</td>
+              <td>2026-11-15</td>
+              <td>2026-11-17</td>
+              <td><span class="estado vencido">Vencido</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
