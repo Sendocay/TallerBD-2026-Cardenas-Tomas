@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Préstamos - Equipos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Control de Préstamos de Equipo Tecnológico</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="equipos.html" class="activo">Equipos</a>
+      <a href="solicitantes.html">Solicitantes</a>
+      <a href="prestamos.html">Préstamos y Devoluciones</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="caja">
+      <h2>Registrar Nuevo Equipo</h2>
+      <form action="#" method="POST">
+        <div class="grupo-form">
+          <label for="codigo_inventario">Código de Inventario:</label>
+          <input type="text" id="codigo_inventario" name="codigo_inventario" placeholder="Ej. LAP-005" required>
+        </div>
+
+        <div class="grupo-form">
+          <label for="id_categoria">Categoría:</label>
+          <select id="id_categoria" name="id_categoria" required>
+            <option value="">Seleccione una categoría</option>
+            <option value="1">Laptops</option>
+            <option value="2">Proyectores</option>
+            <option value="3">Equipos de Red</option>
+            <option value="4">Kits de Electrónica</option>
+          </select>
+        </div>
+
+        <div class="grupo-form">
+          <label for="descripcion">Descripción:</label>
+          <input type="text" id="descripcion" name="descripcion" placeholder="Ej. Laptop 15 pulgadas con cargador" required>
+        </div>
+
+        <div class="grupo-form">
+          <label for="marca">Marca:</label>
+          <input type="text" id="marca" name="marca" placeholder="Ej. Dell" required>
+        </div>
+
+        <div class="grupo-form">
+          <label for="modelo">Modelo:</label>
+          <input type="text" id="modelo" name="modelo" placeholder="Ej. Latitude 5420" required>
+        </div>
+
+        <div class="grupo-form">
+          <label for="condicion">Condición Física:</label>
+          <select id="condicion" name="condicion">
+            <option value="Buena">Buena</option>
+            <option value="Regular">Regular</option>
+            <option value="Con falla">Con falla</option>
+          </select>
+        </div>
+
+        <div class="grupo-form">
+          <label for="estado">Estado Actual:</label>
+          <select id="estado" name="estado">
+            <option value="Disponible">Disponible</option>
+            <option value="Prestado">Prestado</option>
+            <option value="Mantenimiento">Mantenimiento</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+
+        <button type="submit">Guardar Equipo</button>
+      </form>
+    </section>
+
+    <section class="caja">
+      <h2>Inventario de Equipos</h2>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Categoría</th>
+              <th>Descripción</th>
+              <th>Marca / Modelo</th>
+              <th>Condición</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LAP-001</td>
+              <td>Laptops</td>
+              <td>Laptop con cargador original</td>
+              <td>Dell Latitude 5420</td>
+              <td>Buena</td>
+              <td><span class="estado prestado">Prestado</span></td>
+              <td><button type="button">Editar</button></td>
+            </tr>
+            <tr>
+              <td>PROY-002</td>
+              <td>Proyectores</td>
+              <td>Proyector HDMI y cable VGA</td>
+              <td>Epson PowerLite X41</td>
+              <td>Buena</td>
+              <td><span class="estado disponible">Disponible</span></td>
+              <td><button type="button">Editar</button></td>
+            </tr>
+            <tr>
+              <td>SW-003</td>
+              <td>Equipos de Red</td>
+              <td>Switch de 24 puertos</td>
+              <td>Cisco Catalyst 2960</td>
+              <td>Con falla</td>
+              <td><span class="estado mantenimiento">Mantenimiento</span></td>
+              <td><button type="button">Editar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
