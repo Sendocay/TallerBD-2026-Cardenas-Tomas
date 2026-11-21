@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Préstamos - Préstamos y Devoluciones</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Control de Préstamos de Equipo Tecnológico</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="equipos.html">Equipos</a>
+      <a href="solicitantes.html">Solicitantes</a>
+      <a href="prestamos.html" class="activo">Préstamos y Devoluciones</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="caja">
+      <h2>Registrar Nuevo Préstamo</h2>
+      <form action="#" method="POST">
+        <div class="grupo-form">
+          <label for="id_equipo">Equipo Disponible:</label>
+          <select id="id_equipo" name="id_equipo" required>
+            <option value="">Seleccione un equipo</option>
+            <option value="2">PROY-002 - Proyector Epson X41</option>
+            <option value="5">KIT-001 - Kit Arduino Uno</option>
+          </select>
+        </div>
+
+        <div class="grupo-form">
+          <label for="id_solicitante">Solicitante:</label>
+          <select id="id_solicitante" name="id_solicitante" required>
+            <option value="">Seleccione un solicitante</option>
+            <option value="1">EMP-1020 - Juan Pérez</option>
+            <option value="2">EMP-1045 - María López</option>
+          </select>
+        </div>
+
+        <div class="grupo-form">
+          <label for="id_usuario">Encargado que entrega:</label>
+          <select id="id_usuario" name="id_usuario" required>
+            <option value="1">Admin Soporte</option>
+            <option value="2">Encargado Turno Matutino</option>
+          </select>
+        </div>
+
+        <div class="grupo-form">
+          <label for="fecha_limite">Fecha Prevista de Devolución:</label>
+          <input type="datetime-local" id="fecha_limite" name="fecha_limite" required>
+        </div>
+
+        <div class="grupo-form">
+          <label for="observaciones_entrega">Observaciones de Entrega:</label>
+          <textarea id="observaciones_entrega" name="observaciones_entrega" rows="3" placeholder="Ej. Se entrega con maletín y cable HDMI"></textarea>
+        </div>
+
+        <button type="submit">Registrar Préstamo</button>
+      </form>
+    </section>
+
+    <section class="caja">
+      <h2>Historial de Préstamos y Devoluciones</h2>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Equipo</th>
+              <th>Solicitante</th>
+              <th>Fecha Préstamo</th>
+              <th>Fecha Límite</th>
+              <th>Devolución Real</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>LAP-001 (Dell Latitude)</td>
+              <td>Juan Pérez</td>
+              <td>2026-11-18 09:00</td>
+              <td>2026-11-20 18:00</td>
+              <td>Pendiente</td>
+              <td><span class="estado prestado">Activo</span></td>
+              <td><button type="button">Devolver</button></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>PROY-004 (Epson X41)</td>
+              <td>María López</td>
+              <td>2026-11-15 10:00</td>
+              <td>2026-11-17 14:00</td>
+              <td>Pendiente</td>
+              <td><span class="estado vencido">Vencido</span></td>
+              <td><button type="button">Devolver</button></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>PROY-002 (Epson X41)</td>
+              <td>Juan Pérez</td>
+              <td>2026-11-10 08:30</td>
+              <td>2026-11-10 15:00</td>
+              <td>2026-11-10 14:40</td>
+              <td><span class="estado disponible">Devuelto</span></td>
+              <td>Completado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
