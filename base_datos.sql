@@ -1,6 +1,5 @@
-CREATE DATABASE IF NOT EXISTS db_inventario 
-CHARACTER SET  utf8mb4 COLLATE utf8mb4_general_ci;
-USE db_inventario;
+USE `db_inventario-04`;
+
 -- tipos de Equipos
 CREATE TABLE categorias ( 
 id_categoria INT AUTO_INCREMENT PRiMARY KEY,
