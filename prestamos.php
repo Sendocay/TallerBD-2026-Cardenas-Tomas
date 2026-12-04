@@ -14,29 +14,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $conexion->begin_transaction();
         try {
-            // Bloquear fila del equipo y verificar que siga Disponible
-            $stmt_check = $conexion->prepare("SELECT estado FROM equipos WHERE id_equipo = ? FOR UPDATE");
-            $stmt_check->bind_param("i", $id_equipo);
-            $stmt_check->execute();
-            $res = $stmt_check->get_result()->fetch_assoc();
-            $stmt_check->close();
+            $stmt = $conexion->prepare("CALL sp_registrar_prestamo(?, ?, ?, ?, ?)");
+            $stmt->bind_param("iiiss", $id_equipo, $id_solicitante, $id_usuario, $fecha_limite, $observaciones);
+            $stmt->execute();
+            $stmt->close();
 
-            if (!$res || $res["estado"] !== "Disponible") {
-                throw new Exception("El equipo seleccionado ya no está disponible.");
+            while ($conexion->more_results()) {
+                $conexion->next_result();
             }
-
-            $stmt_ins = $conexion->prepare(
-                "INSERT INTO prestamos (id_equipo, id_solicitante, id_usuario, fecha_limite, observaciones_entrega)
-                 VALUES (?, ?, ?, ?, ?)"
-            );
-            $stmt_ins->bind_param("iiiss", $id_equipo, $id_solicitante, $id_usuario, $fecha_limite, $observaciones);
-            $stmt_ins->execute();
-            $stmt_ins->close();
-
-            $stmt_upd = $conexion->prepare("UPDATE equipos SET estado = 'Prestado' WHERE id_equipo = ?");
-            $stmt_upd->bind_param("i", $id_equipo);
-            $stmt_upd->execute();
-            $stmt_upd->close();
 
             $conexion->commit();
             $mensaje = "Préstamo registrado correctamente.";
@@ -46,22 +31,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     } elseif ($accion === "devolver") {
         $id_prestamos = (int) $_POST["id_prestamos"];
-        $id_equipo = (int) $_POST["id_equipo"];
         $nuevo_estado = $_POST["estado_retorno"] === "Mantenimiento" ? "Mantenimiento" : "Disponible";
 
         $conexion->begin_transaction();
         try {
-            $stmt_p = $conexion->prepare(
-                "UPDATE prestamos SET fecha_devolucion = NOW(), estado_prestamo = 'Devuelto' WHERE id_prestamos = ?"
-            );
-            $stmt_p->bind_param("i", $id_prestamos);
-            $stmt_p->execute();
-            $stmt_p->close();
+            $stmt = $conexion->prepare("CALL sp_devolver_prestamo(?, ?)");
+            $stmt->bind_param("is", $id_prestamos, $nuevo_estado);
+            $stmt->execute();
+            $stmt->close();
 
-            $stmt_e = $conexion->prepare("UPDATE equipos SET estado = ? WHERE id_equipo = ?");
-            $stmt_e->bind_param("si", $nuevo_estado, $id_equipo);
-            $stmt_e->execute();
-            $stmt_e->close();
+            while ($conexion->more_results()) {
+                $conexion->next_result();
+            }
 
             $conexion->commit();
             $mensaje = "Devolución registrada. El equipo pasó a: " . $nuevo_estado;
@@ -206,7 +187,6 @@ $historial = $conexion->query(
                     <form action="prestamos.php" method="POST">
                       <input type="hidden" name="accion" value="devolver">
                       <input type="hidden" name="id_prestamos" value="<?php echo $p["id_prestamos"]; ?>">
-                      <input type="hidden" name="id_equipo" value="<?php echo $p["id_equipo"]; ?>">
                       <select name="estado_retorno">
                         <option value="Disponible">Buen estado (Disponible)</option>
                         <option value="Mantenimiento">Con falla (Mantenimiento)</option>
