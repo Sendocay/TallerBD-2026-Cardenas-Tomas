@@ -48,7 +48,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-$solicitantes = $conexion->query("SELECT * FROM solicitantes ORDER BY id_solicitante DESC");
+$solicitantes = $conexion->query(
+    "SELECT s.*, fn_prestamos_activos(s.id_solicitante) AS prestamos_activos
+     FROM solicitantes s
+     ORDER BY s.id_solicitante DESC"
+);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -119,6 +123,7 @@ $solicitantes = $conexion->query("SELECT * FROM solicitantes ORDER BY id_solicit
               <th>Departamento</th>
               <th>Teléfono</th>
               <th>Correo</th>
+              <th>Préstamos Activos</th>
               <th>Acciones</th>
             </tr>
           </thead>
@@ -130,6 +135,7 @@ $solicitantes = $conexion->query("SELECT * FROM solicitantes ORDER BY id_solicit
                 <td><?php echo htmlspecialchars($sol["departamento"] ?? ""); ?></td>
                 <td><?php echo htmlspecialchars($sol["telefono"] ?? ""); ?></td>
                 <td><?php echo htmlspecialchars($sol["correo"] ?? ""); ?></td>
+                <td><?php echo (int) $sol["prestamos_activos"]; ?></td>
                 <td>
                   <form action="solicitantes.php" method="POST" style="display:inline-block; margin-bottom:4px;">
                     <input type="hidden" name="accion" value="actualizar">
